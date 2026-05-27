@@ -69,5 +69,7 @@ class Voting_Machine:
 
 
 class Prediction:
-    def __init__(self):
-        pass
+    def __init__(self,model_name,predicted_class,confidence):
+        self.model_name = model_name
+        self.predicted_class = predicted_class
+        self.confidence = confidence
