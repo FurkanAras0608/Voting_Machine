@@ -73,3 +73,4 @@ class Prediction:
         self.model_name = model_name
         self.predicted_class = predicted_class
         self.confidence = confidence
+
