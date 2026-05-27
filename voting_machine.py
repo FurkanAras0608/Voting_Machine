@@ -1,0 +1,73 @@
+from abc import ABC, abstractmethod
+
+class Base_Voter(ABC):
+    @abstractmethod
+    def predict_result(self, image):
+        pass
+
+
+class Efficient_Net_B3_Voter(Base_Voter):
+    def __init__(self,):
+        pass
+    def predict_result(self, image):
+        pass
+
+
+class Mock_Voter_1(Base_Voter):
+    def __init__(self,):
+        pass
+    def predict_result(self, image):
+        pass
+
+
+class Mock_Voter_2(Base_Voter):
+    def __init__(self,):
+        pass
+    def predict_result(self, image):
+        pass
+
+
+class Ensemble_Strategy(ABC):
+    @abstractmethod
+    def vote(self, image):
+        pass
+
+
+class Accuracy_Based_Strategy(Ensemble_Strategy):
+    def __init__(self):
+        pass
+    def vote(self, image):
+        pass
+
+class Confidence_Based_Weighted_Strategy(Ensemble_Strategy):
+    def __init__(self):
+        pass
+    def vote(self, image):
+        pass
+
+class False_Negative_Based_Strategy(Ensemble_Strategy):
+    def __init__(self):
+        pass
+    def vote(self, image):
+        pass
+
+
+class Threshold_Based_Strategy(Ensemble_Strategy):
+    def __init__(self):
+        pass
+    def vote(self, image):
+        pass
+
+
+class Voting_Result:
+    def __init__(self):
+        pass
+
+class Voting_Machine:
+    def __init__(self):
+        pass
+
+
+class Prediction:
+    def __init__(self):
+        pass
