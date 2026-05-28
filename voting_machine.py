@@ -60,8 +60,12 @@ class Threshold_Based_Strategy(Ensemble_Strategy):
 
 
 class Voting_Result:
-    def __init__(self):
-        pass
+    def __init__(self,accuracy_result, confidence_result, false_negative_result, threshold_result):
+        
+        self.accuracy_result = accuracy_result
+        self.confidence_result = confidence_result
+        self.false_negative_result = false_negative_result
+        self.threshold_result = threshold_result
 
 class Voting_Machine:
     def __init__(self):
