@@ -50,7 +50,14 @@ class Max_Confidence_Based_Strategy(Ensemble_Strategy):
     def __init__(self):
         pass
     def vote(self, predictions_list):
-        pass
+
+        best_prediction = predictions_list[0]
+
+        for prediction in predictions_list:
+            if prediction.confidence > best_prediction.confidence:
+                best_prediction = prediction
+
+        return best_prediction
 
 class Confidence_Based_Weighted_Strategy(Ensemble_Strategy):
     def __init__(self):
