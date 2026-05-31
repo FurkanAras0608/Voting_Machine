@@ -103,7 +103,13 @@ class Threshold_Based_Strategy(Ensemble_Strategy):
     def __init__(self):
         pass
     def vote(self, predictions_list):
-        pass
+        threshold = 0.85
+
+        for prediction in predictions_list:
+            if prediction.confidence >= threshold:
+                return prediction
+
+        return Confidence_Based_Weighted_Strategy().vote(predictions_list)
 
 
 class Voting_Result:
