@@ -63,7 +63,28 @@ class Confidence_Based_Weighted_Strategy(Ensemble_Strategy):
     def __init__(self):
         pass
     def vote(self, predictions_list):
-        pass
+        class_weights = {}
+
+        for prediction in predictions_list:
+            if prediction.predicted_class in class_weights:
+                class_weights[prediction.predicted_class] += prediction.confidence
+            else:
+                class_weights[prediction.predicted_class] = prediction.confidence
+            
+
+        best_class = None
+        best_confidence = 0
+
+        for predicted_class, confidence in class_weights.items():
+            if confidence > best_confidence:
+                best_confidence = confidence
+                best_class = predicted_class
+
+        total_confidence = sum(class_weights.values())
+        if total_confidence > 0:
+            best_confidence = best_confidence / total_confidence
+        
+        return Prediction("Confidence_Based_Weighted_Strategy", best_class, round(best_confidence, 2))
 
 class False_Negative_Based_Strategy(Ensemble_Strategy):
     def __init__(self):
