@@ -87,6 +87,11 @@ class Voting_Machine:
         self.Mock_Voter_1 = Mock_Voter_1()
         self.Mock_Voter_2 = Mock_Voter_2()
 
+        self.Accuracy_Based_Strategy = Accuracy_Based_Strategy()
+        self.Confidence_Based_Weighted_Strategy = Confidence_Based_Weighted_Strategy()
+        self.False_Negative_Based_Strategy = False_Negative_Based_Strategy()
+        self.Threshold_Based_Strategy = Threshold_Based_Strategy()
+
 
     def get_predictions(self,image):
 
@@ -96,6 +101,19 @@ class Voting_Machine:
         predictions.append(self.Mock_Voter_2.predict_result(image))
 
         return predictions
+
+    def strategy_comparisor(self,image):
+
+        predictions = self.get_predictions(self,image)
+
+        strategy = []
+
+        strategy.append(self.Accuracy_Based_Strategy.vote(predictions))
+        strategy.append(self.Confidence_Based_Weighted_Strategy.vote(predictions))
+        strategy.append(self.False_Negative_Based_Strategy.vote(predictions))
+        strategy.append(self.Threshold_Based_Strategy.vote(predictions))
+
+        return Voting_Result(strategy[0], strategy[1], strategy[2], strategy[3])
 
 
 
