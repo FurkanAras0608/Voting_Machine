@@ -90,8 +90,14 @@ class False_Negative_Based_Strategy(Ensemble_Strategy):
     def __init__(self):
         pass
     def vote(self, predictions_list):
-        pass
 
+        for prediction in predictions_list:
+
+            if prediction.model_name == "Efficient_Net_B3_Voter" and prediction.predicted_class == "mel":
+
+                return prediction
+
+        return Confidence_Based_Weighted_Strategy().vote(predictions_list)
 
 class Threshold_Based_Strategy(Ensemble_Strategy):
     def __init__(self):
