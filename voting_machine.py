@@ -1,4 +1,7 @@
+from random import random
 from abc import ABC, abstractmethod
+
+skin_classes = ["akiec","bcc","bkl","df","mel","nv","vasc"]
 
 class Base_Voter(ABC):
     @abstractmethod
@@ -17,17 +20,27 @@ class Mock_Voter_1(Base_Voter):
     def __init__(self,):
         pass
     def predict_result(self, image):
-        pass
+
+        self.classes = skin_classes
+
+        return Prediction("Mock_Voter_1", random.choice(self.classes), round(random.uniform(0.5, 0.99), 2))
 
 
 class Mock_Voter_2(Base_Voter):
     def __init__(self,):
         pass
     def predict_result(self, image):
-        pass
+
+        self.classes = skin_classes
+        
+        return Prediction("Mock_Voter_2", random.choice(self.classes), round(random.uniform(0.5, 0.99), 2))
 
 
 class Ensemble_Strategy(ABC):
+
+    def __init__(self):
+        pass
+    
     @abstractmethod
     def vote(self, image):
         pass
@@ -61,7 +74,7 @@ class Threshold_Based_Strategy(Ensemble_Strategy):
 
 class Voting_Result:
     def __init__(self,accuracy_result, confidence_result, false_negative_result, threshold_result):
-        
+
         self.accuracy_result = accuracy_result
         self.confidence_result = confidence_result
         self.false_negative_result = false_negative_result
@@ -70,6 +83,8 @@ class Voting_Result:
 class Voting_Machine:
     def __init__(self):
         pass
+
+
 
 
 class Prediction:
