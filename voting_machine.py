@@ -1,0 +1,126 @@
+from random import random
+from abc import ABC, abstractmethod
+
+skin_classes = ["akiec","bcc","bkl","df","mel","nv","vasc"]
+
+class Base_Voter(ABC):
+    @abstractmethod
+    def predict_result(self, image):
+        pass
+
+
+class Efficient_Net_B3_Voter(Base_Voter):
+    def __init__(self,):
+        pass
+    def predict_result(self, image):
+        pass
+
+
+class Mock_Voter_1(Base_Voter):
+    def __init__(self,):
+        pass
+    def predict_result(self, image):
+
+        self.classes = skin_classes
+
+        return Prediction("Mock_Voter_1", random.choice(self.classes), round(random.uniform(0.5, 0.99), 2))
+
+
+class Mock_Voter_2(Base_Voter):
+    def __init__(self,):
+        pass
+    def predict_result(self, image):
+
+        self.classes = skin_classes
+
+        return Prediction("Mock_Voter_2", random.choice(self.classes), round(random.uniform(0.5, 0.99), 2))
+
+
+class Ensemble_Strategy(ABC):
+
+    def __init__(self):
+        pass
+    
+    @abstractmethod
+    def vote(self, predictions_list):
+        pass
+
+
+class Accuracy_Based_Strategy(Ensemble_Strategy):
+    def __init__(self):
+        pass
+    def vote(self, predictions_list):
+        pass
+
+class Confidence_Based_Weighted_Strategy(Ensemble_Strategy):
+    def __init__(self):
+        pass
+    def vote(self, predictions_list):
+        pass
+
+class False_Negative_Based_Strategy(Ensemble_Strategy):
+    def __init__(self):
+        pass
+    def vote(self, predictions_list):
+        pass
+
+
+class Threshold_Based_Strategy(Ensemble_Strategy):
+    def __init__(self):
+        pass
+    def vote(self, predictions_list):
+        pass
+
+
+class Voting_Result:
+    def __init__(self,accuracy_result, confidence_result, false_negative_result, threshold_result):
+
+        self.accuracy_result = accuracy_result
+        self.confidence_result = confidence_result
+        self.false_negative_result = false_negative_result
+        self.threshold_result = threshold_result
+
+class Voting_Machine:
+    def __init__(self):
+        
+        self.Efficient_Net_B3_Voter = Efficient_Net_B3_Voter()
+        self.Mock_Voter_1 = Mock_Voter_1()
+        self.Mock_Voter_2 = Mock_Voter_2()
+
+        self.Accuracy_Based_Strategy = Accuracy_Based_Strategy()
+        self.Confidence_Based_Weighted_Strategy = Confidence_Based_Weighted_Strategy()
+        self.False_Negative_Based_Strategy = False_Negative_Based_Strategy()
+        self.Threshold_Based_Strategy = Threshold_Based_Strategy()
+
+
+    def get_predictions(self,image):
+
+        predictions = []
+        predictions.append(self.Efficient_Net_B3_Voter.predict_result(image))
+        predictions.append(self.Mock_Voter_1.predict_result(image))
+        predictions.append(self.Mock_Voter_2.predict_result(image))
+
+        return predictions
+
+    def strategy_comparisor(self,image):
+
+        predictions = self.get_predictions(self,image)
+
+        strategy = []
+
+        strategy.append(self.Accuracy_Based_Strategy.vote(predictions))
+        strategy.append(self.Confidence_Based_Weighted_Strategy.vote(predictions))
+        strategy.append(self.False_Negative_Based_Strategy.vote(predictions))
+        strategy.append(self.Threshold_Based_Strategy.vote(predictions))
+
+        return Voting_Result(strategy[0], strategy[1], strategy[2], strategy[3])
+
+
+
+
+class Prediction:
+    def __init__(self,model_name,predicted_class,confidence):
+        self.model_name = model_name
+        self.predicted_class = predicted_class
+        self.confidence = confidence
+
