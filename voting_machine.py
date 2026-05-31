@@ -46,7 +46,7 @@ class Ensemble_Strategy(ABC):
         pass
 
 
-class Accuracy_Based_Strategy(Ensemble_Strategy):
+class Max_Confidence_Based_Strategy(Ensemble_Strategy):
     def __init__(self):
         pass
     def vote(self, predictions_list):
@@ -73,9 +73,9 @@ class Threshold_Based_Strategy(Ensemble_Strategy):
 
 
 class Voting_Result:
-    def __init__(self,accuracy_result, confidence_result, false_negative_result, threshold_result):
+    def __init__(self,max_confidence_result, confidence_result, false_negative_result, threshold_result):
 
-        self.accuracy_result = accuracy_result
+        self.max_confidence_result = max_confidence_result
         self.confidence_result = confidence_result
         self.false_negative_result = false_negative_result
         self.threshold_result = threshold_result
@@ -87,7 +87,7 @@ class Voting_Machine:
         self.Mock_Voter_1 = Mock_Voter_1()
         self.Mock_Voter_2 = Mock_Voter_2()
 
-        self.Accuracy_Based_Strategy = Accuracy_Based_Strategy()
+        self.Max_Confidence_Based_Strategy = Max_Confidence_Based_Strategy()
         self.Confidence_Based_Weighted_Strategy = Confidence_Based_Weighted_Strategy()
         self.False_Negative_Based_Strategy = False_Negative_Based_Strategy()
         self.Threshold_Based_Strategy = Threshold_Based_Strategy()
@@ -108,7 +108,7 @@ class Voting_Machine:
 
         strategy = []
 
-        strategy.append(self.Accuracy_Based_Strategy.vote(predictions))
+        strategy.append(self.Max_Confidence_Based_Strategy.vote(predictions))
         strategy.append(self.Confidence_Based_Weighted_Strategy.vote(predictions))
         strategy.append(self.False_Negative_Based_Strategy.vote(predictions))
         strategy.append(self.Threshold_Based_Strategy.vote(predictions))
