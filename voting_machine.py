@@ -32,7 +32,7 @@ class Mock_Voter_2(Base_Voter):
     def predict_result(self, image):
 
         self.classes = skin_classes
-        
+
         return Prediction("Mock_Voter_2", random.choice(self.classes), round(random.uniform(0.5, 0.99), 2))
 
 
@@ -82,7 +82,20 @@ class Voting_Result:
 
 class Voting_Machine:
     def __init__(self):
-        pass
+        
+        self.Efficient_Net_B3_Voter = Efficient_Net_B3_Voter()
+        self.Mock_Voter_1 = Mock_Voter_1()
+        self.Mock_Voter_2 = Mock_Voter_2()
+
+
+    def get_predictions(self,image):
+
+        predictions = []
+        predictions.append(self.Efficient_Net_B3_Voter.predict_result(image))
+        predictions.append(self.Mock_Voter_1.predict_result(image))
+        predictions.append(self.Mock_Voter_2.predict_result(image))
+
+        return predictions
 
 
 
