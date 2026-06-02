@@ -4,6 +4,10 @@ from abc import ABC, abstractmethod
 skin_classes = ["akiec","bcc","bkl","df","mel","nv","vasc"]
 
 class Base_Voter(ABC):
+
+    def __init__(self,):
+        pass
+    
     @abstractmethod
     def predict_result(self, image):
         pass
